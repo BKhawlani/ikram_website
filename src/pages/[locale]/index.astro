@@ -1,0 +1,44 @@
+---
+import { locales, type Locale } from "../../config/locales.ts";
+import { localeLinks } from "../../i18n/routes.ts";
+import { translate } from "../../i18n/translations.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const title = translate(locale, "companyName");
+const status = translate(locale, "foundationStatus");
+const languageLabel = translate(locale, "languageNavigationLabel");
+---
+
+<BaseLayout locale={locale}>
+  <main>
+    <h1 lang={title.lang} dir={title.dir}>{title.text}</h1>
+    <p lang={status.lang} dir={status.dir}>{status.text}</p>
+    <nav aria-labelledby="website-languages">
+      <p id="website-languages" lang={languageLabel.lang} dir={languageLabel.dir}>
+        {languageLabel.text}
+      </p>
+      <ul>
+        {localeLinks().map(({ locale: language, href, label, direction }) => (
+          <li>
+            <a
+              href={href}
+              hreflang={language}
+              lang={language}
+              dir={direction}
+              aria-current={language === locale ? "page" : undefined}
+            >{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+</BaseLayout>

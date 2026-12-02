@@ -1,0 +1,14 @@
+---
+import { defaultLocale, localeInfo } from "../config/locales.ts";
+import { localePath } from "../i18n/routes.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const destination = localePath(defaultLocale);
+---
+
+<BaseLayout locale={defaultLocale}>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${destination}`} />
+  <main>
+    <a href={destination}>{localeInfo[defaultLocale].label}</a>
+  </main>
+</BaseLayout>

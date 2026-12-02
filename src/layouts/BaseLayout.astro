@@ -1,0 +1,37 @@
+---
+import { defaultLocale, localeInfo, type Locale } from "../config/locales.ts";
+import { localeLinks, localePath } from "../i18n/routes.ts";
+import { translate } from "../i18n/translations.ts";
+import "../styles/global.css";
+
+interface Props {
+  locale: Locale;
+  pagePath?: `/${string}`;
+}
+
+const { locale, pagePath = "/" } = Astro.props;
+const title = translate(locale, "companyName");
+const { direction } = localeInfo[locale];
+const site = Astro.site;
+const canonical = site && new URL(localePath(locale, pagePath), site);
+const defaultAlternate = site && new URL(localePath(defaultLocale, pagePath), site);
+---
+
+<!doctype html>
+<html lang={locale} dir={direction}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title lang={title.lang} dir={title.dir}>{title.text}</title>
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    {site && localeLinks(pagePath).map(({ locale: language, href }) => (
+      <link rel="alternate" hreflang={language} href={new URL(href, site).href} />
+    ))}
+    {defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
