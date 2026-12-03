@@ -98,8 +98,8 @@ const { privacyPolicy } = company.legal;
 
       <div class="site-footer__feature">
         <picture>
-          <source media="(max-width: 47.99rem)" srcset="/images/footer/mina-mobile.webp" width="640" height="480" />
-          <img class="site-footer__photo" src="/images/footer/mina-desktop.webp" width="960" height="631"
+          <source media="(min-width: 48rem)" srcset="/images/footer/mina-desktop.webp" />
+          <img class="site-footer__photo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="960" height="631"
             alt={photo.text} lang={photo.lang} loading="lazy" decoding="async" />
         </picture>
         <a class="site-footer__cta" href={navigationPath(locale, "services")}>
@@ -245,11 +245,11 @@ const { privacyPolicy } = company.legal;
   a:focus-visible { outline-color: var(--color-brand-primary); }
 
   .site-footer__feature {
+    display: none;
     position: relative;
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: 13.5rem;
-    aspect-ratio: 3 / 2;
   }
 
   .site-footer__feature picture,
@@ -322,7 +322,10 @@ const { privacyPolicy } = company.legal;
     }
 
     .site-footer__columns > div { grid-column: auto; }
-    .site-footer__feature { aspect-ratio: 2 / 1; }
+    .site-footer__feature {
+      display: block;
+      aspect-ratio: 2 / 1;
+    }
   }
 
   @media (min-width: 56rem) {

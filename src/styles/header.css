@@ -2,6 +2,7 @@
   --rail-gutter: var(--header-gutter);
   --header-rendered-inset: 0rem;
   --header-rendered-height: var(--header-height);
+  --header-panel-gap: 0.5rem;
   position: sticky;
   inset-block-start: 0;
   block-size: var(--header-rendered-height);
@@ -116,30 +117,36 @@
 .site-language__panel,
 .site-mobile__panel {
   position: absolute;
-  max-block-size: calc(100dvh - var(--header-rendered-height) - var(--header-rendered-inset) - 1rem);
+  max-block-size: calc(100dvh - var(--header-rendered-height) - var(--header-rendered-inset) - var(--header-panel-gap) - 0.5rem);
+  padding: 0.5rem;
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--color-header);
+  border: 1px solid rgb(2 62 35 / 6%);
+  border-radius: 1.125rem;
+  background: var(--color-background-white);
+  box-shadow: 0 4px 20px rgb(2 62 35 / 5%);
   color: var(--color-brand-primary);
 }
 
 .site-language__panel {
   inset-inline-end: 0;
-  inset-block-start: calc(100% + 0.5rem);
+  inset-block-start: calc(50% + var(--header-rendered-height) / 2 + var(--header-panel-gap));
   inline-size: min(13.5rem, calc(100vw - var(--header-gutter) * 2 - 3.25rem));
-  padding: 0.375rem;
-  border: 1px solid var(--color-border-decorative);
 }
 
 .site-mobile__panel {
-  inset-block-start: 100%;
-  inset-inline: 0;
-  padding: 0.5rem var(--rail-gutter) 0.75rem;
-  border-block: 1px solid var(--color-border-decorative);
+  inset-block-start: calc(100% + var(--header-panel-gap));
+  inset-inline: var(--rail-gutter);
 }
 
-.site-header[data-floating] .site-mobile__panel {
-  inset-block-start: calc(100% + 0.375rem);
+.site-language__panel,
+.site-mobile__panel ul {
+  display: grid;
+  gap: 0.25rem;
+}
+
+:is(.site-language__panel, .site-mobile__panel) a {
+  border-radius: 0.625rem;
 }
 
 .site-mobile:not([open]) .site-mobile__close,
@@ -168,7 +175,7 @@
 }
 
 .site-language a[aria-current] {
-  background: var(--color-background-light);
+  background: var(--color-background-tint);
   font-weight: 700;
 }
 
@@ -243,12 +250,40 @@
     transition: transform 350ms var(--interaction-ease);
   }
 
-  .site-header details[open] > :not(summary) {
-    animation: header-panel-in 160ms var(--interaction-ease);
+  @supports selector(details::details-content) and (interactivity: inert) {
+    /* Let the panel fade out without losing its absolute positioning. */
+    .site-header details::details-content {
+      display: contents;
+      content-visibility: visible;
+    }
+
+    :is(.site-language__panel, .site-mobile__panel) {
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 -0.25rem;
+      transition: opacity 200ms var(--interaction-ease), translate 200ms var(--interaction-ease),
+        visibility 200ms allow-discrete;
+    }
+
+    .site-header details[open] > :is(.site-language__panel, .site-mobile__panel) {
+      visibility: visible;
+      opacity: 1;
+      translate: none;
+    }
+
+    .site-header details:not([open]) > :is(.site-language__panel, .site-mobile__panel) {
+      interactivity: inert;
+    }
   }
 
-  @keyframes header-panel-in {
-    from { opacity: 0.85; }
+  @supports not (selector(details::details-content) and (interactivity: inert)) {
+    .site-header details[open] > :is(.site-language__panel, .site-mobile__panel) {
+      animation: header-panel-in 200ms var(--interaction-ease);
+    }
+
+    @keyframes header-panel-in {
+      from { opacity: 0; translate: 0 -0.25rem; }
+    }
   }
 }
 
