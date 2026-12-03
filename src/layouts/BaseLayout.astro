@@ -13,9 +13,10 @@ interface Props {
   pageTitle?: ReturnType<typeof translate>;
   showHeader?: boolean;
   overlayHeader?: boolean;
+  robots?: string;
 }
 
-const { locale, pagePath = "/", pageTitle, showHeader = true, overlayHeader = false } = Astro.props;
+const { locale, pagePath = "/", pageTitle, showHeader = true, overlayHeader = false, robots = "noindex" } = Astro.props;
 const title = pageTitle ?? translate(locale, company.nameKey);
 const { direction } = localeInfo[locale];
 const site = Astro.site;
@@ -28,7 +29,7 @@ const defaultAlternate = site && new URL(localePath(defaultLocale, pagePath), si
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content={robots} />
     {showHeader && <link rel="icon" type="image/png" href={company.logo.src} />}
     <title lang={title.lang} dir={title.dir}>{title.text}</title>
     {canonical && <link rel="canonical" href={canonical.href} />}

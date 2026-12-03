@@ -13,7 +13,7 @@ Phases 01–05 are approved. Operational Capabilities, Our Services, Why Choose 
 7. **Our Services.** Present the four approved services in the interactive editorial section.
 8. **Why Choose Us.** Present four editorial rows immediately after Services. Global cuisines is one of the four advantages.
 9. **Success Partners.** Present the enabled partner marks immediately after Why Choose Us.
-10. **Corporate Editorial Footer · current visual review.** Present the official mark, slogan, localized navigation, confirmed email, and copyright. The standalone Contact routes retain their placeholder structure. The Privacy Policy is pending. Obtain visual approval before implementing the Contact design.
+10. **Corporate Editorial Footer.** Present the official mark, slogan, localized navigation, confirmed email, and copyright. The Privacy Policy is pending.
 11. **Deferred sections.** Operational Ecosystem remains planned. A standalone Global Cuisines section is outside the current scope.
 12. **Release validation.** Verify approved copy, localization, accessibility, performance, metadata, and deployment. Publish after release approval.
 
@@ -35,7 +35,7 @@ Each localized homepage follows the same editorial sequence.
 
 Use the approved Premium Corporate Editorial system to carry a continuous narrative below the hero. Give each section a distinct composition within the shared typography, spacing, authentic photography, palette, and hierarchy. Avoid repetitive card grids, generic AI-generated layouts, excess decoration, and unnecessary calls to action.
 
-Careers and Contact Us use dedicated localized routes. About Ikram links to the localized homepage fragment. The Contact page design, map, and directions are deferred to its own phase. [Navigation plan](ARCHITECTURE.md#phase-05-onward-homepage-and-navigation)
+Careers and Contact Us use dedicated localized routes with temporary pages for management review. About Ikram links to the localized homepage fragment. The full Careers and Contact pages await approval of their respective briefs. [Management preview](ARCHITECTURE.md#management-preview-pages)
 
 Treat section copy as temporary until the company content team approves it. Use verified sources for operational figures, certifications, projects, partners, and contact details. Omit facts the company has yet to supply.
 

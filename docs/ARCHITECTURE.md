@@ -24,7 +24,7 @@ The shared layout emits an absolute canonical URL and reciprocal hreflang links 
 
 ## Phase 03 header
 
-`BaseLayout.astro` renders the global header on locale pages. The root redirect remains separate from the header. The navigation config supplies ordered route slugs and dictionary keys to the header and the localized placeholder generator. About, Careers and Contact have static placeholder routes in all four locales, so the language switcher and hreflang can point to the equivalent route. Placeholder pages retain `noindex`.
+`BaseLayout.astro` renders the global header and footer on locale pages. The root redirect remains separate from the header. The navigation config supplies ordered route slugs and dictionary keys to the header and the localized route generator. Each About route redirects to its homepage section. Careers and Contact retain standalone routes in all four locales, with equivalent language-switcher destinations and hreflang links.
 
 The header uses CSS sticky positioning and native HTML disclosures. A small script adds Escape dismissal, outside-click and focus handling, and resets open state when the compact layout crosses the desktop breakpoint. The menus remain usable as disclosures and native links with JavaScript disabled.
 
@@ -78,7 +78,15 @@ The About section starts directly after the hero and uses the shared section pad
 - `src/config/company.ts` centralizes the company-name and address keys, official logo, email, postal code, and optional legal, contact, and social values. It stores 3736 and 6794 as unclassified address numbers. The localized address, slogan, labels, and copyright stay in the dictionaries. The static build generates the UTC copyright year.
 - `src/config/services.ts` keeps the Services presentation and footer links on the same catalog. Native service fragments land at the Services section. With scripting enabled, the fragment also activates the matching service via the existing selector.
 - Add the approved localized Privacy Policy routes before setting `company.legal.privacyPolicy`. The footer omits the link while the destination is pending.
-- `/ar/contact/`, `/en/contact/`, `/tr/contact/`, and `/id/contact/` use the existing standalone placeholder until the Contact phase is approved. Map and directions remain in that future phase.
+- `/ar/contact/`, `/en/contact/`, `/tr/contact/`, and `/id/contact/` use the standalone management preview page until the full Contact page is approved. Map and directions remain in that future phase.
+
+## Management preview pages
+
+The existing localized Careers and Contact routes render `TemporaryPage.astro` within the shared layout. The component reads copy from the locale dictionaries and uses the configured company email for the Contact page. Each route retains its localized title, solid header, footer and language switching.
+
+All eight temporary routes emit `noindex, follow`. Homepage indexing remains governed by the existing layout default. The current build has no public XML sitemap. Keep the temporary URLs out of any sitemap introduced during review. When the completed pages are approved for public release, remove the temporary indexing restriction, apply the approved public robots directive and include the finalized URLs in the public sitemap.
+
+For a preview reachable from the public internet, protect access with reviewer authentication. The robots directive only controls indexing.
 
 `header-scroll.ts` samples scroll direction once per animation frame during scrolling. After 12 px in one direction, the sticky rail hides on descent and reappears as an inset white bar on ascent. The homepage returns to its full-width transparent rail at the top. The transition translates the header over 300 ms without changing its height or the alignment of its controls. Open disclosures, keyboard focus, and fragment navigation keep the rail visible. Reduced motion removes the slide transition.
 

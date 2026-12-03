@@ -4,6 +4,7 @@ import { navigation } from "../../config/navigation.ts";
 import { aboutPath } from "../../i18n/routes.ts";
 import { translate } from "../../i18n/translations.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import TemporaryPage from "../../components/sections/TemporaryPage.astro";
 
 export function getStaticPaths() {
   return locales.flatMap((locale) => navigation.map((item) => ({
@@ -19,20 +20,16 @@ interface Props {
 
 const { locale, item } = Astro.props;
 const title = translate(locale, item.label);
-const status = translate(locale, "foundationStatus");
-const destination = item.slug === "about" ? aboutPath(locale) : undefined;
+const destination = aboutPath(locale);
 ---
 
-{destination ? (
+{item.slug === "about" ? (
   <BaseLayout locale={locale} pageTitle={title} showHeader={false}>
     <meta slot="head" http-equiv="refresh" content={`0; url=${destination}`} />
     <main><a href={destination} lang={title.lang} dir={title.dir}>{title.text}</a></main>
   </BaseLayout>
 ) : (
-  <BaseLayout locale={locale} pagePath={`/${item.slug}/`} pageTitle={title}>
-    <main id="main-content" tabindex="-1">
-      <h1 lang={title.lang} dir={title.dir}>{title.text}</h1>
-      <p lang={status.lang} dir={status.dir}>{status.text}</p>
-    </main>
+  <BaseLayout locale={locale} pagePath={`/${item.slug}/`} pageTitle={title} robots="noindex, follow">
+    <TemporaryPage locale={locale} page={item.slug} />
   </BaseLayout>
 )}
