@@ -1,8 +1,15 @@
 ---
+import { company } from "../../config/company.ts";
 import { locales, type Locale } from "../../config/locales.ts";
-import { localeLinks } from "../../i18n/routes.ts";
-import { translate } from "../../i18n/translations.ts";
+import About from "../../components/sections/About.astro";
+import Hero from "../../components/sections/Hero.astro";
+import OperationalCapabilities from "../../components/sections/OperationalCapabilities.astro";
+import Partners from "../../components/sections/Partners.astro";
+import Services from "../../components/sections/Services.astro";
+import WhyIkram from "../../components/sections/WhyIkram.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import manifest from "../../content/hero-slides.json" with { type: "json" };
+import { translate } from "../../i18n/translations.ts";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: { locale } }));
@@ -13,32 +20,32 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const title = translate(locale, "companyName");
-const status = translate(locale, "foundationStatus");
-const languageLabel = translate(locale, "languageNavigationLabel");
+const showHero = manifest.some(({ enabled }) => enabled);
+const name = translate(locale, company.nameKey);
 ---
 
-<BaseLayout locale={locale}>
-  <main>
-    <h1 lang={title.lang} dir={title.dir}>{title.text}</h1>
-    <p lang={status.lang} dir={status.dir}>{status.text}</p>
-    <nav aria-labelledby="website-languages">
-      <p id="website-languages" lang={languageLabel.lang} dir={languageLabel.dir}>
-        {languageLabel.text}
-      </p>
-      <ul>
-        {localeLinks().map(({ locale: language, href, label, direction }) => (
-          <li>
-            <a
-              href={href}
-              hreflang={language}
-              lang={language}
-              dir={direction}
-              aria-current={language === locale ? "page" : undefined}
-            >{label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+<BaseLayout locale={locale} overlayHeader={showHero}>
+  <main class:list={["home-main", { "home-main--overlay": showHero }]} id="main-content" tabindex="-1">
+    {showHero ? <Hero locale={locale} /> : <h1 lang={name.lang} dir={name.dir}>{name.text}</h1>}
+    <About locale={locale} />
+    <OperationalCapabilities locale={locale} />
+    <Services locale={locale} />
+    <WhyIkram locale={locale} />
+    <Partners locale={locale} />
   </main>
 </BaseLayout>
+
+<style>
+  .home-main {
+    padding: 0;
+  }
+
+  .home-main--overlay {
+    margin-block-start: calc(-1 * var(--header-height));
+  }
+
+  .home-main:focus-visible {
+    outline-color: var(--color-background-light);
+    outline-offset: -3px;
+  }
+</style>

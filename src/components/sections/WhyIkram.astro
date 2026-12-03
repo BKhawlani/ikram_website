@@ -1,0 +1,209 @@
+---
+import type { Locale } from "../../config/locales.ts";
+import { homepageAnchors } from "../../config/navigation.ts";
+import { translate } from "../../i18n/translations.ts";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const eyebrow = translate(locale, "whyIkramEyebrow");
+const heading = translate(locale, "whyIkramHeading");
+const advantages = [
+  { image: "quality", key: "whyQuality", height: 480, mobileHeight: 213, focalPoint: "62% 55%" },
+  { image: "global-cuisines", key: "whyCuisines", height: 540, mobileHeight: 240, focalPoint: "50% 55%" },
+  { image: "modern-equipment", key: "whyEquipment", height: 471, mobileHeight: 209, focalPoint: "52% 48%" },
+  { image: "seasonal-operations", key: "whySeasons", height: 480, mobileHeight: 213, focalPoint: "46% 57%" },
+] as const;
+---
+
+<section class="why-ikram" id={homepageAnchors["why-ikram"][locale]} aria-labelledby="why-ikram-title">
+  <div class="why-ikram__layout">
+    <SectionHeading id="why-ikram-title" {eyebrow} {heading} />
+    <ul class="why-ikram__rows" role="list">
+      {advantages.map(({ image, key, height, mobileHeight, focalPoint }) => {
+        const title = translate(locale, `${key}Title`);
+        const description = translate(locale, `${key}Description`);
+        const descriptionParts = key === "whyQuality"
+          ? description.text.split(/(HACCP|ISO 22000)/)
+          : [description.text];
+        const alt = translate(locale, `${key}Alt`);
+        const path = `/images/why-ikram/${image}`;
+        return (
+          <li class="why-ikram__row" tabindex="0">
+            <div class="why-ikram__lead">
+              <div class="why-ikram__pair">
+                <picture class="why-ikram__photo">
+                  <source media="(max-width: 63.99rem)" srcset={`${path}-mobile.webp`} width="320" height={mobileHeight} />
+                  <img src={`${path}-desktop.webp`} width="720" height={height} alt={alt.text} lang={alt.lang} style={{ objectPosition: focalPoint }} loading="lazy" decoding="async" />
+                </picture>
+                <h3 lang={title.lang} dir={title.dir}>{title.text}</h3>
+              </div>
+              <!-- Reserve the wrapped title height at the widest photo size. -->
+              <span class="why-ikram__title-measure" lang={title.lang} dir={title.dir} aria-hidden="true">{title.text}</span>
+            </div>
+            <div class="why-ikram__copy">
+              <p lang={description.lang} dir={description.dir}>{descriptionParts.map((part, index) =>
+                index % 2 === 0 ? part : <bdi class="why-ikram__certification" lang="en" dir="ltr">{part}</bdi>
+              )}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why-ikram {
+    background: var(--color-background-tint);
+    color: var(--color-text-secondary);
+    padding-block: calc(var(--section-padding-start) * 0.75) calc(var(--section-padding-end) * 0.4);
+  }
+
+  .why-ikram__layout {
+    display: grid;
+    gap: var(--section-heading-gap);
+    inline-size: calc(100% - var(--header-gutter) * 2);
+    margin-inline: auto;
+  }
+
+  h3 {
+    color: var(--color-brand-primary);
+  }
+
+  .why-ikram__rows {
+    padding: 0;
+    list-style: none;
+  }
+
+  .why-ikram__row {
+    --photo-size: clamp(5rem, 24vw, 7rem);
+    --title-gap: clamp(0.875rem, 2vw, 2rem);
+    display: grid;
+    align-items: center;
+    gap: 0.875rem;
+    padding-block: clamp(1rem, 1.65vw, 1.625rem);
+    border-block-start: 1px solid var(--color-border-decorative);
+    scroll-margin-block: calc(var(--header-floating-height) + var(--header-float-top) + 1rem);
+  }
+
+  .why-ikram__row:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 3px;
+  }
+
+  .why-ikram__row:first-child {
+    padding-block-start: calc(var(--section-content-gap) * 0.5);
+  }
+
+  .why-ikram__row:last-child {
+    padding-block-end: 0;
+  }
+
+  .why-ikram__pair {
+    display: grid;
+    align-items: center;
+    grid-template-columns: var(--active-photo-width, var(--photo-size)) minmax(0, 1fr);
+    gap: var(--title-gap);
+  }
+
+  .why-ikram__photo {
+    display: block;
+    block-size: var(--photo-size);
+    overflow: hidden;
+    border-radius: 1.25rem;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  h3,
+  .why-ikram__title-measure {
+    font-size: clamp(1.125rem, 1rem + 0.65vw, 1.75rem);
+    font-weight: 650;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+
+  h3:lang(ar),
+  .why-ikram__title-measure:lang(ar) {
+    line-height: 1.55;
+  }
+
+  .why-ikram__title-measure {
+    display: none;
+  }
+
+  p {
+    max-inline-size: 65ch;
+    font-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.125rem);
+    line-height: 1.7;
+  }
+
+  p:lang(ar) {
+    line-height: 1.9;
+  }
+
+  .why-ikram__certification {
+    font-family: var(--font-latin);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    .why-ikram__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+      gap: 4%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .why-ikram__layout {
+      inline-size: 91%;
+    }
+
+    .why-ikram__row {
+      --photo-size: clamp(7rem, 12.5vw, 11.25rem);
+      --photo-expanded: calc(2 * var(--photo-size));
+    }
+
+    .why-ikram__lead {
+      display: grid;
+      align-items: center;
+    }
+
+    .why-ikram__pair,
+    .why-ikram__title-measure {
+      grid-area: 1 / 1;
+    }
+
+    .why-ikram__title-measure {
+      display: block;
+      visibility: hidden;
+      margin-inline-start: calc(var(--photo-expanded) + var(--title-gap));
+    }
+
+    .why-ikram__row:focus-visible {
+      --active-photo-width: var(--photo-expanded);
+    }
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .why-ikram__rows:not(:has(.why-ikram__row:focus-visible)) .why-ikram__row:hover {
+      --active-photo-width: var(--photo-expanded);
+    }
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .why-ikram__pair {
+      transition: grid-template-columns 450ms var(--interaction-ease);
+    }
+  }
+</style>

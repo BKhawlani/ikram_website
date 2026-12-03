@@ -1,0 +1,38 @@
+---
+import { locales, type Locale } from "../../config/locales.ts";
+import { navigation } from "../../config/navigation.ts";
+import { aboutPath } from "../../i18n/routes.ts";
+import { translate } from "../../i18n/translations.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) => navigation.map((item) => ({
+    params: { locale, section: item.slug },
+    props: { locale, item },
+  })));
+}
+
+interface Props {
+  locale: Locale;
+  item: (typeof navigation)[number];
+}
+
+const { locale, item } = Astro.props;
+const title = translate(locale, item.label);
+const status = translate(locale, "foundationStatus");
+const destination = item.slug === "about" ? aboutPath(locale) : undefined;
+---
+
+{destination ? (
+  <BaseLayout locale={locale} pageTitle={title} showHeader={false}>
+    <meta slot="head" http-equiv="refresh" content={`0; url=${destination}`} />
+    <main><a href={destination} lang={title.lang} dir={title.dir}>{title.text}</a></main>
+  </BaseLayout>
+) : (
+  <BaseLayout locale={locale} pagePath={`/${item.slug}/`} pageTitle={title}>
+    <main id="main-content" tabindex="-1">
+      <h1 lang={title.lang} dir={title.dir}>{title.text}</h1>
+      <p lang={status.lang} dir={status.dir}>{status.text}</p>
+    </main>
+  </BaseLayout>
+)}

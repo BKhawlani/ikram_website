@@ -1,16 +1,22 @@
 ---
 import { defaultLocale, localeInfo, type Locale } from "../config/locales.ts";
+import { company } from "../config/company.ts";
 import { localeLinks, localePath } from "../i18n/routes.ts";
 import { translate } from "../i18n/translations.ts";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
 import "../styles/global.css";
 
 interface Props {
   locale: Locale;
   pagePath?: `/${string}`;
+  pageTitle?: ReturnType<typeof translate>;
+  showHeader?: boolean;
+  overlayHeader?: boolean;
 }
 
-const { locale, pagePath = "/" } = Astro.props;
-const title = translate(locale, "companyName");
+const { locale, pagePath = "/", pageTitle, showHeader = true, overlayHeader = false } = Astro.props;
+const title = pageTitle ?? translate(locale, company.nameKey);
 const { direction } = localeInfo[locale];
 const site = Astro.site;
 const canonical = site && new URL(localePath(locale, pagePath), site);
@@ -23,6 +29,7 @@ const defaultAlternate = site && new URL(localePath(defaultLocale, pagePath), si
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    {showHeader && <link rel="icon" type="image/png" href={company.logo.src} />}
     <title lang={title.lang} dir={title.dir}>{title.text}</title>
     {canonical && <link rel="canonical" href={canonical.href} />}
     {site && localeLinks(pagePath).map(({ locale: language, href }) => (
@@ -32,6 +39,8 @@ const defaultAlternate = site && new URL(localePath(defaultLocale, pagePath), si
     <slot name="head" />
   </head>
   <body>
+    {showHeader && <Header locale={locale} pagePath={pagePath} overlay={overlayHeader} />}
     <slot />
+    {showHeader && <Footer locale={locale} pagePath={pagePath} />}
   </body>
 </html>

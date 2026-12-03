@@ -1,6 +1,63 @@
 @import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
 
 @layer base {
+  html {
+    scroll-padding-block-start: calc(var(--header-height) + var(--header-float-top) + 0.75rem);
+  }
+
+  html:has(.site-header[data-floating]) {
+    scroll-padding-block-start: calc(var(--header-floating-height) + var(--header-float-top) + 0.75rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(:target:not(#main-content)) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) and (prefers-contrast: no-preference) {
+    @supports selector(::-webkit-scrollbar) {
+      html::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      html::-webkit-scrollbar-track:vertical {
+        background: var(--color-background-tint);
+      }
+
+      html::-webkit-scrollbar-thumb:vertical {
+        border-radius: 0;
+        background: var(--color-brand-secondary);
+      }
+
+      html::-webkit-scrollbar-thumb:vertical:hover {
+        background: var(--color-brand-primary);
+      }
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-brand-secondary) var(--color-background-tint);
+      }
+
+      html > body {
+        scrollbar-color: auto;
+      }
+    }
+  }
+
+  html,
+  [lang]:is(:lang(en), :lang(tr), :lang(id)) {
+    font-family: var(--font-latin);
+  }
+
+  [lang]:lang(ar) {
+    font-family: var(--font-arabic);
+  }
+
   main {
     padding-block: 1rem;
     padding-inline: 1rem;

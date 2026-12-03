@@ -1,0 +1,61 @@
+:root {
+  --color-brand-primary: #023e23;
+  --color-brand-secondary: #365649;
+  --color-accent-gold: #bc8b27;
+  --color-accent-light-gold: #e7bf5b;
+  --color-background-white: #ffffff;
+  --color-background-light: #f7f8f3;
+  --color-background-tint: #eef2ed;
+  --color-background-footer: var(--color-background-tint);
+  --color-background-dark: #10271e;
+  --color-text-primary: #14251d;
+  --color-text-secondary: #4c5d53;
+  --color-border-decorative: #ccd5cc;
+  --color-header: #fff;
+
+  --font-arabic: "Alexandria", "Segoe UI", Tahoma, sans-serif;
+  --font-latin: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-weight-medium: 500;
+  --header-height: 5rem;
+  --header-floating-height: 4rem;
+  --header-logo-width: 5.5rem;
+  --content-max-width: 82rem;
+  --header-gutter: clamp(1.125rem, 4vw, 2rem);
+  --header-float-top: 0.75rem;
+  --header-float-inline: 0.75rem;
+  --header-float-radius: 1.125rem;
+  --control-size: 2.75rem;
+  --interaction-ease: cubic-bezier(.2, .7, .3, 1);
+  --section-padding-start: 2rem;
+  --section-padding-end: 2rem;
+  --section-heading-gap: 1.25rem;
+  --section-content-gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-float-top: 0.875rem;
+    --header-float-inline: 1rem;
+    --header-float-radius: 1.25rem;
+    --section-padding-start: 2.5rem;
+    --section-padding-end: 2.5rem;
+    --section-heading-gap: 1.5rem;
+    --section-content-gap: 1.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 7rem;
+    --header-floating-height: 5.25rem;
+    --header-logo-width: 7.5rem;
+    --header-gutter: clamp(3rem, 4.45vw, 4rem);
+    --header-float-top: 1rem;
+    --header-float-inline: 1.5rem;
+    --header-float-radius: 1.5rem;
+    --section-padding-start: 3rem;
+    --section-padding-end: 3rem;
+    --section-heading-gap: 2rem;
+    --section-content-gap: 1.5rem;
+  }
+}

@@ -1,0 +1,75 @@
+---
+import { company } from "../../config/company.ts";
+import type { Locale } from "../../config/locales.ts";
+import { localePath } from "../../i18n/routes.ts";
+import { translate } from "../../i18n/translations.ts";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import MobileNavigation from "./MobileNavigation.astro";
+import Navigation from "./Navigation.astro";
+import "../../styles/header.css";
+
+interface Props {
+  locale: Locale;
+  pagePath: `/${string}`;
+  overlay?: boolean;
+}
+
+const { locale, pagePath, overlay = false } = Astro.props;
+const name = translate(locale, company.nameKey);
+const skip = translate(locale, "skipToContent");
+---
+
+<header class="site-header" data-overlay={overlay ? "" : undefined}>
+  <div class="site-header__rail">
+    <a class="site-header__skip" href="#main-content" lang={skip.lang} dir={skip.dir}>{skip.text}</a>
+    <a class="site-header__brand" href={localePath(locale)} lang={name.lang} translate="no">
+      <img {...company.logo} alt={name.text} fetchpriority="high" />
+    </a>
+    <Navigation locale={locale} pagePath={pagePath} desktop />
+    <LanguageSwitcher locale={locale} pagePath={pagePath} />
+    <MobileNavigation locale={locale} pagePath={pagePath} />
+  </div>
+</header>
+
+<script>
+  import { trackHeaderScroll } from "../../scripts/header-scroll.ts";
+
+  const disclosures = document.querySelectorAll<HTMLDetailsElement>(".site-header details");
+
+  for (const disclosure of disclosures) {
+    const trigger = disclosure.querySelector("summary");
+
+    disclosure.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && disclosure.open) {
+        event.preventDefault();
+        trigger?.focus();
+        disclosure.open = false;
+      }
+    });
+
+    document.addEventListener("focusin", (event) => {
+      if (event.target instanceof Node && !disclosure.contains(event.target)) {
+        disclosure.open = false;
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!disclosure.open || !(event.target instanceof Element)) return;
+      if (!disclosure.contains(event.target)) {
+        if (disclosure.matches(":focus-within")) trigger?.focus();
+        disclosure.open = false;
+      } else if (event.target.closest("a") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        trigger?.focus();
+        disclosure.open = false;
+      }
+    });
+  }
+
+  const desktop = window.matchMedia("(min-width: 64rem)");
+  desktop.addEventListener("change", () => {
+    for (const disclosure of disclosures) disclosure.open = false;
+  });
+
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (header) trackHeaderScroll(header);
+</script>

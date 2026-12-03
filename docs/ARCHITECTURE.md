@@ -22,6 +22,68 @@ Arabic defines the translation keys. Empty, whitespace-only, or missing translat
 
 The shared layout emits an absolute canonical URL and reciprocal hreflang links when `SITE_URL` is supplied as the public HTTPS origin. The Arabic route is `x-default`. The route helper produces same-path locale alternatives. Before publishing pages whose translations launch at different times or have different slugs, pass their actual available equivalents so navigation and metadata point to built pages. The Phase 01 routes remain `noindex` until replaced by approved content.
 
+## Phase 03 header
+
+`BaseLayout.astro` renders the global header on locale pages. The root redirect remains separate from the header. The navigation config supplies ordered route slugs and dictionary keys to the header and the localized placeholder generator. About, Careers and Contact have static placeholder routes in all four locales, so the language switcher and hreflang can point to the equivalent route. Placeholder pages retain `noindex`.
+
+The header uses CSS sticky positioning and native HTML disclosures. A small script adds Escape dismissal, outside-click and focus handling, and resets open state when the compact layout crosses the desktop breakpoint. The menus remain usable as disclosures and native links with JavaScript disabled.
+
+### Phase 03 validation
+
+- TypeScript, Astro diagnostics and the production build passed. The build emitted 17 static HTML files, including 12 localized destination placeholders and the original root redirect.
+- Production-preview Chromium passed Arabic, English, Turkish and Indonesian at 1920 × 1080, 1440 × 900, 1280 × 800, 820 × 1180, 390 × 844 and 360 × 800. The matrix checked mirrored positions, navigation order, layout, focus visibility, keyboard dismissal, dropdown alignment, no horizontal overflow, sticky behavior, reduced motion and console errors. A separate 320 px forced-colors case checked focus behind the sticky rail and exclusive disclosure state.
+- All three destinations per locale and language switching on each equivalent page passed. Navigation also passed with JavaScript disabled. Axe 4.12.1 reported zero violations across the eight locale and open-panel combinations. Screen reader sessions on physical devices and additional browser engines remain release checks.
+- Solid header and focus color contrast is 12.24:1 on white and 11.47:1 on the open-state background. The original 716,911-byte PNG was copied without modification. The minified build’s client script was 355 bytes and its CSS was 3,454 bytes in the local gzip check.
+- Review captures cover [Arabic desktop](../design/reviews/phase-03/ar-desktop.png), [English desktop](../design/reviews/phase-03/en-desktop.png), [Arabic mobile](../design/reviews/phase-03/ar-mobile.png) and [English mobile](../design/reviews/phase-03/en-mobile.png), with open language and mobile panels in the same directory. The captures were regenerated with the self-hosted approved fonts.
+- The typography retest inspects Chromium’s actual rendered glyph fonts in all 24 locale/viewport combinations. It checks Alexandria and Manrope in the navigation and mixed-language menu, weights 400, 500, 600 and 700 across the page and header, and the Turkish glyph sample in Manrope. Initial pages request just their own WOFF2. The font sources, licenses and transfer sizes are documented in the [design system](DESIGN_SYSTEM.md#phase-03-implementation).
+
+## Phase 04 hero and header
+
+Localized homepages use an overlay variant of the shared header. The hero overlaps the header's existing layout space, so the sticky rail keeps the same dimensions through the transition. Internal routes start solid. The transparent logo sits directly over the hero. The photo scrim eases off at the logo side of the rail and retains its full strength at the navigation side in both directions. Both disclosures retain light panels with dark text. Phase 05 updates when the rail shows and when it switches to white.
+
+The full-width hero is a five-slide carousel. The order, enabled state and placeholder surface are defined in `src/content/hero-slides.json`. Each locale's `hero.json` supplies the controls and temporary slide copy keyed by ID. A missing localized slide falls back to Arabic with its language and direction.
+
+Rotation advances every six seconds while visible. It pauses while hovered, offscreen or in a hidden tab. Keyboard focus entering the carousel and manual selection pause it until playback is requested again. Reduced motion disables automatic playback, crossfades and image scaling. The carousel displays selected WebP derivatives. Brand-color surfaces remain available as a fallback. The first available active image gets high fetch priority. The browser chooses one responsive variant, and subsequent images are requested on selection or shortly before they are due. The current slide stays visible while a newly requested photograph decodes.
+
+Phase 04 is approved. During its review, Playwright supplied temporary scroll space to capture the sticky white state because the hero was the only homepage section. The test spacer is absent from production. [Photo requirements](IMAGE_GUIDE.md#phase-04-hero-photograph) · [Review captures](../design/reviews/phase-04/)
+
+## Phase 05 onward homepage and navigation
+
+The localized home route composes approved sections in the [homepage sequence](PROJECT_PLAN.md#approved-homepage-sequence). Keep section rendering in `src/components/sections/` and section copy in the four locale content directories. The homepage owns their order. The shared layout owns the header, footer, and document metadata. Preserve the completed hero, logo, header layout, and overlay-to-solid behavior.
+
+| Header item | Approved destination |
+| --- | --- |
+| Official logo | Top of the current locale’s homepage |
+| About Ikram | Localized About Ikram fragment on the current locale’s homepage |
+| Careers | Dedicated `/{locale}/careers/` route |
+| Contact Us | Dedicated `/{locale}/contact/` route |
+
+- `src/config/navigation.ts` defines the localized fragments for About, Operational Capabilities, Services, Why Choose Us, and Success Partners. The section IDs and footer links use the same map. Header, mobile navigation, and footer resolve Contact Us to the standalone localized page through the shared route helper.
+- Reuse the existing sticky-header height and scroll padding for fragment landing and focus visibility. Enable smooth scrolling for users who allow motion and use immediate scrolling for `prefers-reduced-motion: reduce`. Verify keyboard navigation reaches the destination and the heading stays visible below the header. Passive scrolling must leave keyboard focus in place.
+- Keep the approved underline. Set `aria-current="page"` on the dedicated Careers and Contact routes. The existing header script updates `aria-current="location"` for About based on viewport and fragment navigation. Keep footer links functional without JavaScript.
+- Keep all links in the current locale. When switching languages from a linked homepage section, resolve its stable section key to the equivalent locale’s fragment when available. Use that locale’s homepage if the equivalent section is unavailable. Keep page canonicals and hreflang at document URLs.
+- Validate each newly wired destination across Arabic, English, Turkish, and Indonesian, including links from Careers, direct fragment loads, logo return to top, back and forward navigation, active state, sticky offsets, mobile disclosure, reduced motion, and navigation without JavaScript.
+
+### Phase 05 About Ikram
+
+`About.astro` follows the hero directly in the shared localized homepage. It reads the temporary copy from each locale’s `common.json` and uses the existing translation fallback. `aboutAnchors` in `src/config/navigation.ts` supplies the four fragment IDs. The former `/about/` placeholders now serve static redirects to the localized homepage sections, with an ordinary link as a fallback. Careers and Contact keep their dedicated placeholder routes.
+
+The native fragment focuses the About content and uses the document’s sticky-header offset. In supported browsers with scripting disabled, the solid header keeps navigation readable and the fragment highlights the About link visually. With scripting enabled, the underline and language-switcher destinations update as the section reaches the reading area. A one-time reveal runs on entry for users who allow motion. [Review captures](../design/reviews/phase-05/)
+
+The About section starts directly after the hero and uses the shared section padding. The introduction and gallery share a 91% desktop grid. At 48 rem and above, the heading and prose split into 45% and 50% columns, and the gallery uses a single equal-height row with a half-width lead and two quarter-width supporting images. Reading direction mirrors both grids and the photos keep their orientation. Below 48 rem, the introduction stacks and the gallery places the supporting pair below the wide lead. [Homepage surfaces and spacing](DESIGN_SYSTEM.md#global-section-spacing-system)
+
+### Phase 10 footer and Contact routes
+
+- `Footer.astro` is shared by the localized home, Careers, and Contact pages. Redirect documents skip shared navigation chrome.
+- `src/config/company.ts` centralizes the company-name and address keys, official logo, email, postal code, and optional legal, contact, and social values. It stores 3736 and 6794 as unclassified address numbers. The localized address, slogan, labels, and copyright stay in the dictionaries. The static build generates the UTC copyright year.
+- `src/config/services.ts` keeps the Services presentation and footer links on the same catalog. Native service fragments land at the Services section. With scripting enabled, the fragment also activates the matching service via the existing selector.
+- Add the approved localized Privacy Policy routes before setting `company.legal.privacyPolicy`. The footer omits the link while the destination is pending.
+- `/ar/contact/`, `/en/contact/`, `/tr/contact/`, and `/id/contact/` use the existing standalone placeholder until the Contact phase is approved. Map and directions remain in that future phase.
+
+`header-scroll.ts` samples scroll direction once per animation frame during scrolling. After 12 px in one direction, the sticky rail hides on descent and reappears as an inset white bar on ascent. The homepage returns to its full-width transparent rail at the top. The transition translates the header over 300 ms without changing its height or the alignment of its controls. Open disclosures, keyboard focus, and fragment navigation keep the rail visible. Reduced motion removes the slide transition.
+
+The floating bar has 16 px of top inset, 24 px side insets, and a 24 px radius on desktop. Tablet uses 14 px, 16 px, and 20 px, and mobile uses 12 px, 12 px, and 18 px. The floating bar has a transparent bottom edge. The mobile panel follows the inset bar, and fragment navigation reserves the bar’s height plus its top inset and the existing focus clearance.
+
 ## Build verification
 
 Run `npm run typecheck`, `npm run check`, and `npm run build`. With `SITE_URL` configured, check `dist/index.html`, `dist/_redirects`, and each `dist/<locale>/index.html` for the redirect, document language and direction, and all expected canonical and alternate links. Use Playwright against development and production preview for root navigation, language switching, and keyboard focus. Compare the emitted files to the route list and confirm the build has no server runtime.

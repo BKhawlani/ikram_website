@@ -1,0 +1,52 @@
+[
+  {
+    "id": "slide-01",
+    "enabled": true,
+    "surface": "dark",
+    "logoLight": { "desktop": 0.15, "mobile": 0.09 },
+    "image": {
+      "desktop": { "file": "slide-01-desktop.webp", "position": "55% 34%" },
+      "mobile": { "file": "slide-01-mobile.webp", "position": "43% 40%" }
+    }
+  },
+  {
+    "id": "slide-02",
+    "enabled": true,
+    "surface": "primary",
+    "logoLight": { "desktop": 0.06, "mobile": 0.08 },
+    "image": {
+      "desktop": { "file": "slide-02-desktop.webp", "position": "50% 44%" },
+      "mobile": { "file": "slide-02-mobile.webp", "position": "42% 50%" }
+    }
+  },
+  {
+    "id": "slide-03",
+    "enabled": true,
+    "surface": "dark",
+    "logoLight": { "desktop": 0.18, "mobile": 0.29 },
+    "image": {
+      "desktop": { "file": "slide-03-desktop.webp", "position": "51% 38%" },
+      "mobile": { "file": "slide-03-mobile.webp", "position": "46% 44%" }
+    }
+  },
+  {
+    "id": "slide-04",
+    "enabled": true,
+    "surface": "secondary",
+    "logoLight": { "desktop": 0.07, "mobile": 0.12 },
+    "image": {
+      "desktop": { "file": "slide-04-desktop.webp", "position": "44% 46%" },
+      "mobile": { "file": "slide-04-mobile.webp", "position": "56% 47%" }
+    }
+  },
+  {
+    "id": "slide-05",
+    "enabled": true,
+    "surface": "primary",
+    "logoLight": { "desktop": 0.10, "mobile": 0.10 },
+    "image": {
+      "desktop": { "file": "slide-05-desktop.webp", "position": "47% 55%" },
+      "mobile": { "file": "slide-05-mobile.webp", "position": "50% 45%" }
+    }
+  }
+]

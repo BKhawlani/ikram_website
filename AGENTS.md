@@ -1,4 +1,4 @@
-# Ikram Catering Services Company website
+# Ikram for Catering Company website
 
 Build and maintain a premium, multilingual corporate website for شركة إكرام لخدمات الإعاشة in Makkah, Saudi Arabia. Arabic is the default language, with English, Turkish, and Indonesian as first-class locales. Work inside the authorized phase and preserve existing files and supplied assets.
 
@@ -12,24 +12,32 @@ Build and maintain a premium, multilingual corporate website for شركة إكر
 
 | Skill | When to apply |
 | --- | --- |
-| `design-taste-frontend` | Anti-slop design and visual implementation review |
-| `frontend-design` and `frontend-skill` | Art direction, composition, hierarchy, typography, and restrained motion |
-| `ui-ux-pro-max` and `impeccable` | Navigation, responsive interaction, and interface review |
-| `accessibility` and `web-design-guidelines` | WCAG 2.2 AA, keyboard and assistive technology behavior, and interface review |
-| `performance` and `core-web-vitals` | Loading, asset delivery, and performance measurement |
+| `design-taste-frontend` | Anti-slop rules, authentic service photography and future visual finish checks |
+| `frontend-skill` | Full-bleed composition, one editorial job per section and restrained motion |
+| `frontend-design` | Original art direction, Arabic-first typography and evidence-led visual language |
+| `impeccable` | Visual authority, visitor goals, option trade-offs and the decision brief |
+| `ui-ux-pro-max` | Regional layout, RTL limits, responsive disclosure, control states and touch guidance |
+| `accessibility` | WCAG 2.2 AA, keyboard and assistive technology acceptance |
+| `web-design-guidelines` | Focus, semantics, localization and interaction review against the bundled interface guidelines |
+| `performance` | Image and font budgets, loading strategy and repeatable lab validation |
+| `core-web-vitals` | Field thresholds and diagnostic follow-up |
 | `seo` | Localized metadata, crawlability, canonicals, and hreflang |
-| `playwright` | Browser checks and responsive, RTL, keyboard, and navigation regression coverage |
+| `playwright` | Rendered reference inspection and future responsive, RTL, keyboard and navigation checks |
 | `best-practices` and `web-quality-audit` | Cross-discipline engineering and prelaunch audits |
 | `imagegen` | Approved original raster imagery when the brief calls for it |
 
 Read applicable skill instructions before using a skill. Get approval before installing any additional skill.
 
+Apply the project brief and approved assets before generic defaults from a skill. Phase 02 uses skills for research and planning. Apply implementation recipes and browser finish gates after visual implementation is authorized.
+
 ## Phase workflow and approvals
 
 1. Establish and verify the static multilingual foundation. Phase 01 includes technical placeholders and planning documents only.
 2. After Phase 01 approval, propose visual direction, brand and design system decisions, and navigation behavior. Use [Catrion's Arabic site](https://www.catrion.com/ar) as the primary reference and create an original Ikram design.
-3. After visual approval, implement the approved templates and localized content in agreed increments. Validate each increment before requesting the next phase.
-4. Review content, accessibility, mobile behavior, performance, and SEO across all languages. Obtain approval before publishing.
+3. Implement the approved global header, language switching and navigation. The Phase 03 header is approved.
+4. Implement and review the hero carousel and overlay-to-solid header behavior. Phase 04 is approved.
+5. Await the detailed Phase 05 brief for About Ikram. From Phase 05 onward, design, implement, visually review, and obtain approval for one section at a time in the approved homepage order. [Project plan](docs/PROJECT_PLAN.md#approved-homepage-sequence)
+6. Review content, accessibility, mobile behavior, performance, and SEO across all languages. Obtain approval before publishing.
 
 Get explicit approval before moving to each next phase, adopting colors or fonts, publishing, or adding React, Vue, a backend, database, or CMS. Preserve existing assets and obtain approval before destructive operations.
 
@@ -39,6 +47,7 @@ Get explicit approval before moving to each next phase, adopting colors or fonts
 - Put UI strings in the dictionaries under `src/content/`. Keep Arabic complete for fallback and mark the language and direction of any fallback text. Confirm all production translations before launch.
 - Link to the equivalent page when switching languages. Use self-canonicals and reciprocal hreflang with an Arabic `x-default` on published pages with equivalents.
 - Arabic navigation places the logo at the far right, navigation links toward the left, and the globe language switcher at the far left. Mirror those positions for LTR and use an accessible language switcher name in each locale.
+- Follow the approved navigation plan for homepage anchors, sticky offsets, and active states as sections are implemented. Keep Careers on its dedicated localized route. [Navigation plan](docs/ARCHITECTURE.md#phase-05-onward-homepage-and-navigation)
 
 ## Design, accessibility, and performance
 
@@ -49,5 +58,6 @@ Get explicit approval before moving to each next phase, adopting colors or fonts
 ## Content and assets
 
 - Preserve the official logo without modification. Keep originals intact and store licensed, approved assets in the relevant folders. Record their source and usage rights.
-- Use company-approved names, descriptions, and facts. Never invent statistics, certifications, clients, or partnerships. Leave unconfirmed claims out of public pages.
-- Keep [brand guidelines](docs/BRAND_GUIDELINES.md) and the [design system](docs/DESIGN_SYSTEM.md) provisional until approval. Follow the [image guide](docs/IMAGE_GUIDE.md) for asset preparation.
+- Treat section copy as temporary until the company content team approves it. Verify statistics, certifications, projects, partners, and contact details with the company. Leave unconfirmed claims and details out of public pages.
+- Follow the approved [brand guidelines](docs/BRAND_GUIDELINES.md) and [design system](docs/DESIGN_SYSTEM.md). Use the [image guide](docs/IMAGE_GUIDE.md) to prepare authentic Ikram photography.
+- Review the [reference evidence](docs/REFERENCE_ANALYSIS.md), [approved art direction](docs/ART_DIRECTION.md) and [design rules](docs/DESIGN_RULES.md) before seeking approval for each new visual surface.

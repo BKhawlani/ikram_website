@@ -1,6 +1,6 @@
-# Ikram Catering Services Company
+# Ikram for Catering Company
 
-Static Astro foundation for the multilingual corporate website of شركة إكرام لخدمات الإعاشة in Makkah, Saudi Arabia. Phase 01 provides four localized technical placeholder routes and project documentation.
+Static Astro website for شركة إكرام لخدمات الإعاشة in Makkah, Saudi Arabia. Phase 04 is approved and the four localized homepages have the shared header and hero carousel. The next implementation brief covers About Ikram, the first section below the hero. [Project plan](docs/PROJECT_PLAN.md)
 
 ## Local development
 
