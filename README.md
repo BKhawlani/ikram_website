@@ -31,7 +31,24 @@ $env:SITE_URL = 'https://ikram.example'
 npm run build
 ```
 
-Use the approved HTTPS origin as `SITE_URL` in the Cloudflare build environment for release. With no configured origin, canonical and hreflang tags are omitted. Cloudflare Pages can publish `dist/` using `npm run build` and applies the root redirect from `public/_redirects`. Phase 01 placeholders use `noindex`.
+Use the approved HTTPS origin as `SITE_URL` in the Cloudflare build environment for release. With no configured origin, canonical and hreflang tags are omitted.
+
+## Cloudflare Workers deployment
+
+The root [Wrangler configuration](wrangler.jsonc) defines the `ikram-website` Worker and serves Astro’s static `dist/` output directly. Set the Workers project root to this directory and match the dashboard Worker name to `ikram-website`.
+
+Pin Wrangler as a project development dependency and commit both npm manifest files together. If the checkout does not yet have the pin, initialize it with `npm install --save-dev --save-exact wrangler@4.170.0` using a terminal with registry access. With Wrangler installed locally, run the following from the project root:
+
+```sh
+npm run build
+npm exec --no -- wrangler dev --config wrangler.jsonc
+```
+
+Use `npm exec --no -- wrangler deploy --config wrangler.jsonc --dry-run` to check the deployment configuration without publishing. For an approved release, set the Workers build command to `npm run build` and the deploy command to `npm exec --no -- wrangler deploy --config wrangler.jsonc`.
+
+The build copies `public/_redirects` into `dist/`, where Workers Static Assets uses it to send `/` to `/ar/`. Astro emits locale pages as directory indexes for trailing-slash URLs. Keep the build adapter-free and the asset directory at `./dist`.
+
+Use a clean checkout for release builds. If Wrangler reports configuration redirection, inspect `.wrangler/deploy/config.json` in the project and its ancestor directories for a stale generated-config pointer before continuing. See [Cloudflare’s generated configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/#generated-wrangler-configuration).
 
 ## Project documentation
 
