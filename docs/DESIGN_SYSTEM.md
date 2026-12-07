@@ -28,12 +28,12 @@ Values use CSS px at default settings for review. Implement with rem and measure
 | --- | ---: | ---: | ---: | --- | ---: |
 | Hero display | 36–44 | 48–60 | 64–80 | 1.55 / 1.10 | 700 |
 | Page heading | 32–36 | 40–48 | 48–60 | 1.32 / 1.14 | 650–700 |
-| Section heading | 28–32 | 32–40 | 40–48 | 1.35 / 1.18 | 500 |
+| Section heading | 26–33 | 31–37 | 34–48 | 1.55 / 1.17–1.2 | 500 |
 | Subheading | 20–22 | 22–24 | 24–28 | 1.45 / 1.26 | 600–650 |
 | Body | 16–17 | 17–18 | 18 | 1.75 / 1.60 | 400–450 |
 | Navigation | 15–16 | 16 | 16–17 | 1.5 / 1.35 | 600 |
 | Caption and source | 14 | 14 | 14–15 | 1.6 / 1.45 | 400–500 |
-| Statistics | 40–48 | 48–56 | 56–72 | 1.22 / 1.05 | 500 |
+| Statistics | 22–32 | 32–38 | 38–57.6 | 1.23 / 1.23 | 500 |
 
 Use a unitless line-height of `1.55` for the Arabic carousel headlines set in Alexandria at weight 700. Start with `1.55` for future multiline Arabic headings in Alexandria, then verify the actual wrapped text on desktop, tablet and mobile. Check the space between dots and descenders on one line and ascenders and diacritics on the next. A `1.45` line-height still allowed the dots beneath **في** to touch the alif in **الرحمن** on the next line in the hero.
 
@@ -43,7 +43,7 @@ Prefer a 60–70 character Latin body measure and a visually similar Arabic bloc
 
 - Use `src/components/ui/SectionHeading.astro` for homepage section introductions. Pass the localized eyebrow and title from the locale dictionaries and give the semantic `h2` the ID referenced by the section’s `aria-labelledby`.
 - Set the eyebrow in the active script’s approved family at 15 px and weight 650. Use secondary green `#365649` for the eyebrow and primary green `#023E23` for the title. Both heading variants use the shared `--font-weight-medium` token for the title and retain the approved responsive scales and Arabic leading.
-- Set the gold rule to 36 × 2 CSS px in `#BC8B27`. Put it at inline start with a 12 px space before the eyebrow. This places it on the right in RTL and on the left in LTR. Put the title 12 px beneath the eyebrow at the default text size.
+- Use the 24–36 px `--editorial-rule` token for the 2 px gold rule. Place it at inline start, on the right in RTL and left in LTR. Cap the gap next to the rule and beneath the eyebrow at 12 px.
 - Below 48 rem, hide the eyebrow and its rule so the main heading starts the section introduction.
 - Use the shared heading gap below the entire heading group. Leave the eyebrow free of extra section padding or margins.
 
@@ -68,28 +68,40 @@ Apply the background to the full-width section and keep content on the existing 
 
 The light surfaces stay close in tone. The footer uses the shared tinted background.
 
-| Range | Columns and gaps | Side margin |
-| --- | --- | --- |
-| 320–639 px | 4 columns, 16 px gaps | 20 px, 16 px at the narrowest widths |
-| 640–1023 px | 8 columns, 24 px gaps | 32 px |
-| 1024–1439 px | 12 columns, 24–32 px gaps | 48–64 px |
-| 1440 px and wider | 12 columns, 32 px gaps, max 1312 px content | Equal outer edges, at least 64 px |
+Homepage content and the footer share one centered container. Each side gutter is at least 18 px or 4.5% of the available width, whichever is larger. The container caps at 109 rem (1744 px), close to the original 1920 px desktop grid. Section surfaces remain full width. The hero, header and disclosures keep their own sizing.
 
 ### Global Section Spacing System
 
 The shared values live in `src/styles/tokens.css`. Pixel equivalents assume a 16 px root font size.
 
-| Token | Mobile, below 48 rem | Tablet, 48–63.99 rem | Desktop, 64 rem and above |
-| --- | --- | --- | --- |
-| `--section-padding-start` | 32 px | 40 px | 48 px |
-| `--section-padding-end` | 32 px | 40 px | 48 px |
-| `--section-heading-gap` | 20 px | 24 px | 32 px |
-| `--section-content-gap` | 16 px | 20 px | 24 px |
+| Token | Fluid range |
+| --- | ---: |
+| `--section-padding-start`, `--section-padding-end` | 26–48 px |
+| `--section-heading-gap` | 18–32 px |
+| `--section-content-gap` | 14–24 px |
+| `--editorial-grid-gap` | 12–24 px |
+| `--editorial-detail-gap` | 10–16 px |
+| `--editorial-heading`, `--editorial-heading-large` | 26–44 px / 28–48 px |
+| `--editorial-secondary-heading`, `--editorial-feature-heading` | 18–28 px / 22–40 px |
+| `--editorial-page-heading` | 30–56 px |
+| `--editorial-body` | 16–18 px |
+| `--editorial-footer-heading`, `--editorial-footer-body` | 18–22 px / 15–15.5 px |
+| `--editorial-stat` | 22–57.6 px |
+| `--editorial-rule`, `--editorial-radius` | 24–36 px / 16–24 px |
+
+Use intrinsic media sizing for the gallery, service photographs and partner artwork. Keep layout changes at content-driven breakpoints, with the mobile eyebrow and footer image cutoffs at 48 rem. Allow the temporary Careers and Contact pages to grow with their localized copy.
 
 - Apply logical block padding to each section and keep adjacent surfaces flush. Review the padding on both sides of each boundary as one spacing budget. Use the heading gap once between the introduction and the first content block. Use the internal gap for stacked peer groups, such as the Services presentation and selector.
 - New sections start with these tokens and the established editorial container. Keep approved typographic spacing, gallery gutters, metrics spacing, and interactive dimensions when the composition depends on them. Document any section-level override against the shared token it scales.
 - Use the compact approved seams from Services to Why Choose Us and from Why Choose Us to Partners. The first feature row uses half the internal gap before its content, and the last row ends at its content edge.
 - Keep spacing in normal flow. Avoid adjacent section margins, repeated heading gaps, decorative boundary rules, and viewport-height filler.
+
+### Responsive visual QA
+
+- The shared container closes the gap between About’s former 1440 px cap and the other sections, which reached about 2325 px at a 2560 px viewport. At 1920 px, the shared grid stays near 1744 px. The Arabic 320 px statistics section shrank from about 1038 px to 676 px after moving to two columns.
+- Compare desktop, tablet and mobile screenshots in `design/reviews/fluid-responsive/`. Verify all four locales at 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 and 2560 px. Keep image frames intrinsic and test the reflow across each breakpoint.
+
+**Protected hero observation.** At 667 × 375, the first slide's arrow buttons extend below the initial viewport. At 844 × 390, they sit just below it. The 44 px controls remain reachable after scrolling. Any change to that short-landscape composition requires separate visual approval.
 
 - Rhythm uses 4, 8, 12, 16, 24, 32, 48, 64, 80, 96 and 128 px spacing steps. Compact proof bands may use 40–64 px block padding. Content sets section height.
 - Constrain text to the grid, use full bleed for the hero and an occasional operational image, and return to the same outer grid throughout. Reserve media dimensions. Asymmetrical text/photo compositions use 5/7 or 4/8 columns, then stack at content-driven tablet or mobile widths. Use one image-led band, one text-led section and one compact proof band where the content supports them.
@@ -133,7 +145,7 @@ Use native CSS and minimal behavior code only for necessary state or focus manag
 
 ## Phase 06 Operational Capabilities
 
-- Use the About section’s 91% desktop width, compact gutters and 45% / 50% split introduction. Place the six metrics in three equal columns from 64 rem, two below that, and one below 22 rem. Use a light background, deep-green tabular numerals, secondary text, a 1 px divider above each entry and a short gold rule below it.
+- Use the shared editorial width and 45% / 50% split introduction on tablet and desktop. Place the six metrics in three equal columns from 64 rem, two from 20 rem, and one below that. Keep the light background, deep-green tabular numerals, secondary text, 1 px divider and short gold rule.
 - Keep values and affixes in `src/content/operational-metrics.json` and translate the labels, Hajj season and area unit through the locale dictionaries. The meal figure describes meals per day. Kitchen area is expressed in square meters, with a static superscript after `م` or `m` and a localized spoken unit. Metric numerals use the shared `--font-weight-medium` token and the plus sign uses 78% of the numeral size.
 - Count up visible numerical values together once over 1,800 ms using cubic ease-out. Keep `24/7` static. Reserve final-width space and isolate numeral direction from the surrounding language. Assistive technology, reduced-motion users, and browsers with scripting disabled receive the final values without animation.
 
@@ -154,7 +166,7 @@ Use native CSS and minimal behavior code only for necessary state or focus manag
 ## Corporate Editorial Footer
 
 - Use the full-width `#EEF2ED` surface with `#023E23` headings and focus outlines, `#4C5D53` body text, `#BC8B27` decorative accents, and `#CCD5CC` separators. Use `#023E23` for the first slogan phrase and `#8A641A` for the second, which gives gold text 4.74:1 contrast on this surface.
-- Align the original transparent logo at inline start in the information area. Use a 62% information column and 38% photo column on the 91% desktop grid, with a 40–48 px gap. Mirror the columns in RTL. Adjust the split for landscape tablets and stack the photo beneath the information below 56 rem.
+- Align the original transparent logo at inline start in the information area. Use a 62% information column and 38% photo column on the shared editorial grid, with a fluid gap. Mirror the columns in RTL. Adjust the split for landscape tablets and stack the photo beneath the information between 48 and 56 rem.
 - From 48 rem, show Mina’s tent rows and pedestrian route in a 24 px rounded photo frame. Where the photo sits beside the information, match its height to the information column. Use a shallower frame on stacked tablets. Lazy-load the WebP and place the white editorial CTA at the photo’s bottom inline end, with an 18 px radius. Its arrow mirrors in RTL and moves on hover for users who allow motion. Below 48 rem, omit the photo and CTA from the layout and prevent Mina image requests. Retain the supplied original and both optimized assets.
 - Keep About, Services, and Contact groups in reading order, with homepage links ahead of standalone pages. Retain native section and service fragments. Use 20–22 px headings and slogan typography, 15–16 px body text, desktop link targets at least 24 px high, and 44 px touch targets.
 - Set the two-line slogan beside the logo with 24–32 px between them and align their vertical centers. At 400 px and below, stack the slogan below the logo. Use one full-width rule above the legal row. Keep the configured address and mail link in Contact. Generate the UTC copyright year at build time and render the Privacy Policy link once approved localized pages exist.

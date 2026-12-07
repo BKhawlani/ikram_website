@@ -83,7 +83,7 @@ const services = serviceCatalog.map(({ id, title, description, alt, width }, ind
   .services__layout {
     display: grid;
     gap: var(--section-heading-gap);
-    inline-size: calc(100% - var(--header-gutter) * 2);
+    inline-size: var(--editorial-width);
     margin-inline: auto;
   }
 
@@ -107,7 +107,7 @@ const services = serviceCatalog.map(({ id, title, description, alt, width }, ind
   .services__stage .services__panel {
     grid-area: 1 / 1;
     display: grid;
-    gap: clamp(1.125rem, 3vw, 3.5rem);
+    gap: clamp(1rem, 0.35rem + 2.63vw, 3.5rem);
     align-content: start;
     min-inline-size: 0;
     visibility: hidden;
@@ -121,7 +121,7 @@ const services = serviceCatalog.map(({ id, title, description, alt, width }, ind
     display: block;
     aspect-ratio: 3 / 2;
     overflow: hidden;
-    border-radius: clamp(1.25rem, 2vw, 1.5rem);
+    border-radius: var(--editorial-radius);
     background: var(--color-background-white);
   }
 
@@ -151,7 +151,7 @@ const services = serviceCatalog.map(({ id, title, description, alt, width }, ind
 
   h3 {
     margin-block-end: clamp(0.5rem, 1.1vw, 1rem);
-    font-size: clamp(1.45rem, 1.12rem + 1.35vw, 2.5rem);
+    font-size: var(--editorial-feature-heading);
     font-weight: 650;
     line-height: 1.23;
     text-wrap: balance;
@@ -160,7 +160,7 @@ const services = serviceCatalog.map(({ id, title, description, alt, width }, ind
 
   .services__caption p {
     max-inline-size: 52ch;
-    font-size: clamp(1rem, 0.92rem + 0.22vw, 1.125rem);
+    font-size: var(--editorial-body);
     line-height: 1.7;
   }
 
@@ -169,8 +169,8 @@ const services = serviceCatalog.map(({ id, title, description, alt, width }, ind
   .services__next:not([hidden]) {
     display: grid;
     place-items: center;
-    inline-size: 3.25rem;
-    block-size: 3.25rem;
+    inline-size: clamp(2.75rem, 2.55rem + 0.59vw, 3.25rem);
+    block-size: clamp(2.75rem, 2.55rem + 0.59vw, 3.25rem);
     margin-block-start: clamp(1rem, 2.1vw, 1.75rem);
     border-radius: 50%;
     background: var(--color-brand-primary);
@@ -252,10 +252,6 @@ const services = serviceCatalog.map(({ id, title, description, alt, width }, ind
 
     .services__stage .services__caption { grid-area: 1 / 1; }
     .services__stage .services__photo { grid-area: 1 / 2; }
-  }
-
-  @media (min-width: 64rem) {
-    .services__layout { inline-size: 91%; }
   }
 
   @media (prefers-reduced-motion: no-preference) {

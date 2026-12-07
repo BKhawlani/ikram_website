@@ -23,14 +23,14 @@ const { id, eyebrow, heading, variant = "standard" } = Astro.props;
 <style>
   .section-heading {
     display: grid;
-    gap: 0.75rem;
+    gap: min(0.75rem, var(--editorial-detail-gap));
     min-inline-size: 0;
   }
 
   .section-heading__eyebrow {
     display: none;
     align-items: center;
-    gap: 0.75rem;
+    gap: min(0.75rem, var(--editorial-detail-gap));
     color: var(--color-brand-secondary);
     font-size: 0.9375rem;
     font-weight: 650;
@@ -42,19 +42,19 @@ const { id, eyebrow, heading, variant = "standard" } = Astro.props;
 
   .section-heading__eyebrow::before {
     content: "";
-    flex: 0 0 36px;
+    flex: 0 0 var(--editorial-rule);
     border-block-start: 2px solid var(--color-accent-gold);
   }
 
   h2 {
     color: var(--color-brand-primary);
-    font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+    font-size: var(--editorial-heading);
     font-weight: var(--font-weight-medium);
     line-height: 1.2;
   }
 
   .section-heading--editorial h2 {
-    font-size: clamp(1.9rem, 1.35rem + 1.8vw, 3rem);
+    font-size: var(--editorial-heading-large);
     line-height: 1.17;
     text-wrap: balance;
     overflow-wrap: anywhere;

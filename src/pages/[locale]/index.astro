@@ -48,4 +48,10 @@ const name = translate(locale, company.nameKey);
     outline-color: var(--color-background-light);
     outline-offset: -3px;
   }
+
+  /* Keep native fragment focus without outlining a section container. */
+  .home-main > :global(section[id]:target:focus),
+  .home-main :global([data-about-target]:target:focus) {
+    outline: none;
+  }
 </style>

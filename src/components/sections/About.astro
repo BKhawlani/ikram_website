@@ -16,7 +16,7 @@ const paragraphs = (["aboutIntroduction", "aboutCommitment", "aboutAmbition"] as
 const photos = [
   { id: "02", alt: "aboutPlatingAlt", desktop: [1199, 672], mobile: [480, 269] },
   { id: "01", alt: "aboutImageAlt", desktop: [564, 564], mobile: [480, 480] },
-  { id: "03", alt: "aboutSpicesAlt", desktop: [564, 786], mobile: [480, 669] },
+  { id: "03", alt: "aboutSpicesAlt", desktop: [1200, 1626], mobile: [1200, 1626] },
 ] as const;
 ---
 
@@ -65,7 +65,7 @@ const photos = [
   .about__layout {
     display: grid;
     gap: var(--section-heading-gap);
-    inline-size: calc(100% - var(--header-gutter) * 2);
+    inline-size: var(--editorial-width);
     margin-inline: auto;
   }
 
@@ -79,11 +79,11 @@ const photos = [
 
   .about__body {
     display: grid;
-    gap: 1rem;
+    gap: var(--editorial-detail-gap);
     max-inline-size: 78ch;
     margin-block-start: var(--section-content-gap);
     color: var(--color-text-secondary);
-    font-size: clamp(1rem, 0.92rem + 0.22vw, 1.125rem);
+    font-size: var(--editorial-body);
     line-height: 1.7;
   }
 
@@ -99,7 +99,7 @@ const photos = [
   .about__gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--editorial-grid-gap);
   }
 
   .about__media {
@@ -140,8 +140,7 @@ const photos = [
 
     .about__gallery {
       grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-      grid-template-rows: clamp(11.25rem, 20vw, 23rem);
-      gap: clamp(20px, 1.45vw, 24px);
+      grid-template-rows: clamp(10rem, 20vw, 23rem);
     }
 
     .about__media,
@@ -149,12 +148,6 @@ const photos = [
       grid-column: auto;
       aspect-ratio: auto;
       border-radius: 1.375rem;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .about__layout {
-      inline-size: 91%;
     }
   }
 

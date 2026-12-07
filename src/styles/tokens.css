@@ -26,10 +26,26 @@
   --header-float-radius: 1.125rem;
   --control-size: 2.75rem;
   --interaction-ease: cubic-bezier(.2, .7, .3, 1);
-  --section-padding-start: 2rem;
-  --section-padding-end: 2rem;
-  --section-heading-gap: 1.25rem;
-  --section-content-gap: 1rem;
+  --editorial-gutter: max(1.125rem, 4.5%);
+  --editorial-max-width: 109rem;
+  --editorial-width: min(calc(100% - 2 * var(--editorial-gutter)), var(--editorial-max-width));
+  --section-padding-start: clamp(1.625rem, 1.34rem + 1.39vw, 3rem);
+  --section-padding-end: var(--section-padding-start);
+  --section-heading-gap: clamp(1.125rem, 0.9rem + 0.92vw, 2rem);
+  --section-content-gap: clamp(0.875rem, 0.72rem + 0.65vw, 1.5rem);
+  --editorial-grid-gap: clamp(0.75rem, 0.6rem + 0.75vw, 1.5rem);
+  --editorial-detail-gap: clamp(0.625rem, 0.55rem + 0.375vw, 1rem);
+  --editorial-rule: clamp(1.5rem, 1.1rem + 1vw, 2.25rem);
+  --editorial-radius: clamp(1rem, 0.85rem + 0.55vw, 1.5rem);
+  --editorial-heading: clamp(1.625rem, 1.35rem + 1.18vw, 2.75rem);
+  --editorial-heading-large: clamp(1.75rem, 1.45rem + 1.3vw, 3rem);
+  --editorial-secondary-heading: clamp(1.125rem, 0.99rem + 0.65vw, 1.75rem);
+  --editorial-feature-heading: clamp(1.375rem, 1.1rem + 1.18vw, 2.5rem);
+  --editorial-page-heading: clamp(1.875rem, 1.55rem + 1.65vw, 3.5rem);
+  --editorial-body: clamp(1rem, 0.96875rem + 0.1302vw, 1.125rem);
+  --editorial-stat: clamp(1.375rem, 0.97rem + 2.2vw, 3.6rem);
+  --editorial-footer-heading: clamp(1.125rem, 1.04rem + 0.29vw, 1.375rem);
+  --editorial-footer-body: clamp(0.9375rem, 0.9297rem + 0.0326vw, 0.96875rem);
 }
 
 @media (min-width: 48rem) {
@@ -37,10 +53,6 @@
     --header-float-top: 0.875rem;
     --header-float-inline: 1rem;
     --header-float-radius: 1.25rem;
-    --section-padding-start: 2.5rem;
-    --section-padding-end: 2.5rem;
-    --section-heading-gap: 1.5rem;
-    --section-content-gap: 1.25rem;
   }
 }
 
@@ -53,9 +65,5 @@
     --header-float-top: 1rem;
     --header-float-inline: 1.5rem;
     --header-float-radius: 1.5rem;
-    --section-padding-start: 3rem;
-    --section-padding-end: 3rem;
-    --section-heading-gap: 2rem;
-    --section-content-gap: 1.5rem;
   }
 }

@@ -66,7 +66,7 @@ const advantages = [
   .why-ikram__layout {
     display: grid;
     gap: var(--section-heading-gap);
-    inline-size: calc(100% - var(--header-gutter) * 2);
+    inline-size: var(--editorial-width);
     margin-inline: auto;
   }
 
@@ -80,11 +80,11 @@ const advantages = [
   }
 
   .why-ikram__row {
-    --photo-size: clamp(5rem, 24vw, 7rem);
+    --photo-size: clamp(4.5rem, 3.7rem + 6.3vw, 11.25rem);
     --title-gap: clamp(0.875rem, 2vw, 2rem);
     display: grid;
     align-items: center;
-    gap: 0.875rem;
+    gap: min(0.875rem, var(--editorial-detail-gap));
     padding-block: clamp(1rem, 1.65vw, 1.625rem);
     border-block-start: 1px solid var(--color-border-decorative);
     scroll-margin-block: calc(var(--header-floating-height) + var(--header-float-top) + 1rem);
@@ -126,7 +126,7 @@ const advantages = [
 
   h3,
   .why-ikram__title-measure {
-    font-size: clamp(1.125rem, 1rem + 0.65vw, 1.75rem);
+    font-size: var(--editorial-secondary-heading);
     font-weight: 650;
     line-height: 1.28;
     overflow-wrap: anywhere;
@@ -143,7 +143,7 @@ const advantages = [
 
   p {
     max-inline-size: 65ch;
-    font-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.125rem);
+    font-size: var(--editorial-body);
     line-height: 1.7;
   }
 
@@ -165,12 +165,7 @@ const advantages = [
   }
 
   @media (min-width: 64rem) {
-    .why-ikram__layout {
-      inline-size: 91%;
-    }
-
     .why-ikram__row {
-      --photo-size: clamp(7rem, 12.5vw, 11.25rem);
       --photo-expanded: calc(2 * var(--photo-size));
     }
 

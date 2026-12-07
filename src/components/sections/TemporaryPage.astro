@@ -50,7 +50,7 @@ const email = company.contact.email;
     place-items: center;
     min-block-size: 60svh;
     padding-block: var(--section-padding-start) var(--section-padding-end);
-    padding-inline: var(--header-gutter);
+    padding-inline: var(--editorial-gutter);
     background: var(--color-background-light);
     color: var(--color-text-secondary);
     text-align: center;
@@ -82,13 +82,13 @@ const email = company.contact.email;
 
   .temporary-page__eyebrow::before {
     content: "";
-    flex: 0 0 36px;
+    flex: 0 0 var(--editorial-rule);
     border-block-start: 2px solid var(--color-accent-gold);
   }
 
   h1 {
     color: var(--color-brand-primary);
-    font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+    font-size: var(--editorial-page-heading);
     font-weight: var(--font-weight-medium);
     line-height: 1.17;
     text-wrap: balance;
@@ -99,7 +99,7 @@ const email = company.contact.email;
   .temporary-page__description,
   .temporary-page__contact {
     max-inline-size: 36rem;
-    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    font-size: var(--editorial-body);
     line-height: 1.65;
     text-wrap: pretty;
   }

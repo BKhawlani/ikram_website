@@ -84,7 +84,7 @@ const items = (metrics as Metric[]).map(({ id, value, label, detail, unit, unitP
   .capabilities__layout {
     display: grid;
     gap: var(--section-heading-gap);
-    inline-size: calc(100% - var(--header-gutter) * 2);
+    inline-size: var(--editorial-width);
     margin-inline: auto;
   }
 
@@ -96,7 +96,7 @@ const items = (metrics as Metric[]).map(({ id, value, label, detail, unit, unitP
 
   .capabilities__summary {
     max-inline-size: 78ch;
-    font-size: clamp(1rem, 0.92rem + 0.22vw, 1.125rem);
+    font-size: var(--editorial-body);
     line-height: 1.7;
   }
 
@@ -105,7 +105,7 @@ const items = (metrics as Metric[]).map(({ id, value, label, detail, unit, unitP
   .capabilities__metrics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: calc(clamp(0.625rem, 2vw, 1.75rem) * 0.85) clamp(1rem, 3vw, 3.5rem);
+    gap: var(--editorial-grid-gap) clamp(0.875rem, 2.92vw, 3.5rem);
   }
 
   .capabilities__metric {
@@ -119,7 +119,7 @@ const items = (metrics as Metric[]).map(({ id, value, label, detail, unit, unitP
   .capabilities__metric::after {
     content: "";
     grid-row: 3;
-    inline-size: 1.875rem;
+    inline-size: min(1.875rem, var(--editorial-rule));
     margin-block-start: 0.5rem;
     border-block-start: 2px solid var(--color-accent-gold);
   }
@@ -145,7 +145,7 @@ const items = (metrics as Metric[]).map(({ id, value, label, detail, unit, unitP
     align-items: baseline;
     gap: 0.18em;
     color: var(--color-brand-primary);
-    font-size: calc(clamp(1.875rem, 8.4vw, 2.75rem) * 0.8);
+    font-size: var(--editorial-stat);
     font-weight: var(--font-weight-medium);
     font-variant-numeric: tabular-nums lining-nums;
     line-height: 1.23;
@@ -172,7 +172,7 @@ const items = (metrics as Metric[]).map(({ id, value, label, detail, unit, unitP
   .capabilities__unit { font-size: 0.46em; }
   .capabilities__suffix { font-size: 0.78em; }
 
-  @media (max-width: 21.99rem) {
+  @media (width < 20rem) {
     .capabilities__metrics { grid-template-columns: 1fr; }
   }
 
@@ -182,13 +182,10 @@ const items = (metrics as Metric[]).map(({ id, value, label, detail, unit, unitP
       gap: 5%;
     }
 
-    .capabilities__summary { margin-block-start: 0.875rem; }
-    .capabilities__number { font-size: calc(clamp(2.75rem, 4.8vw, 4.5rem) * 0.8); }
+    .capabilities__summary { margin-block-start: clamp(0.875rem, 1.15vw, 1.375rem); }
   }
 
   @media (min-width: 64rem) {
-    .capabilities__layout { inline-size: 91%; }
-    .capabilities__summary { margin-block-start: 1.375rem; }
     .capabilities__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

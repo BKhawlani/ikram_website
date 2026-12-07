@@ -51,7 +51,7 @@ const partners = partnerData.filter(({ enabled }) => enabled).sort((a, b) => a.o
   .partners__layout {
     display: grid;
     gap: var(--section-heading-gap);
-    inline-size: calc(100% - 2 * var(--header-gutter));
+    inline-size: var(--editorial-width);
     margin-inline: auto;
   }
 
@@ -63,7 +63,7 @@ const partners = partnerData.filter(({ enabled }) => enabled).sort((a, b) => a.o
 
   .partners__intro > p {
     max-inline-size: 66ch;
-    font-size: clamp(1rem, 0.92rem + 0.22vw, 1.125rem);
+    font-size: var(--editorial-body);
     line-height: 1.7;
   }
 
@@ -114,8 +114,8 @@ const partners = partnerData.filter(({ enabled }) => enabled).sort((a, b) => a.o
   .partners__motion {
     position: absolute;
     inset-block-end: 0;
-    inset-inline-end: var(--header-gutter);
-    min-block-size: min(var(--control-size), var(--section-padding-end));
+    inset-inline-end: max(var(--editorial-gutter), (100% - var(--editorial-max-width)) / 2);
+    min-block-size: var(--control-size);
     padding-inline: 0.25rem;
     color: var(--color-brand-primary);
     font-size: 0.875rem;
@@ -139,10 +139,6 @@ const partners = partnerData.filter(({ enabled }) => enabled).sort((a, b) => a.o
     }
   }
 
-  @media (min-width: 64rem) {
-    .partners__layout { inline-size: 91%; }
-    .partners__motion { inset-inline-end: 4.5%; }
-  }
 </style>
 
 <script>
